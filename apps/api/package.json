@@ -3,10 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "migrate": "pnpm prisma db update",
-    "generate": "pnpm prisma contract emit"
-  },
   "dependencies": {
     "@fastify/cors": "^10.0.1",
     "@fastify/helmet": "^12.0.1",
@@ -15,7 +11,7 @@
     "@fastify/type-provider-typebox": "^6.3.0",
     "@my-nx-repo/config": "workspace:*",
     "@my-nx-repo/types": "workspace:*",
-    "@prisma/orm-postgres": "8.0.0-rc.23",
+    "@my-nx-repo/db": "workspace:*",
     "@sinclair/typebox": "^0.34.52",
     "axios": "^1.21.1",
     "dotenv": "^18.0.10",

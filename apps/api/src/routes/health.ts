@@ -1,6 +1,6 @@
 
 import { FastifyPluginAsync } from 'fastify';
-import { db } from '../prisma/db.js';
+import { db } from '@my-nx-repo/db';
 
 const healthRoutes: FastifyPluginAsync = async (app) => {
   app.get('/', async (_request, reply) => {

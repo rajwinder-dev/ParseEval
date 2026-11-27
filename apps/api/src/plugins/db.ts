@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin';
-import { db } from '../prisma/db.js';
+import { db } from '@my-nx-repo/db';
 
 declare module 'fastify' {
   interface FastifyInstance {

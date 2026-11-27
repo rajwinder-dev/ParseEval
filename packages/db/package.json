@@ -1,0 +1,17 @@
+{
+  "name": "@my-nx-repo/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "scripts": {
+    "migrate": "pnpm prisma db update",
+    "generate": "pnpm prisma contract emit"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "8.0.0-rc.23",
+    "dotenv": "^18.0.10",
+    "tslib": "^2.3.0"
+  }
+}

@@ -3,8 +3,8 @@ import fp from "fastify-plugin";
 import axios, { AxiosError } from "axios";
 import type { FastifyError, FastifyInstance, FastifyRequest } from "fastify";
 
-import { isStructuredError } from "@prisma/orm-postgres/utils/structured-error";
 import { AppError } from "../lib/errorHandler.js";
+import { isStructuredError } from "db";
 
 const isProd = process.env.NODE_ENV === "production";
 

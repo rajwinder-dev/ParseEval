@@ -8,8 +8,8 @@ import { UnstructuredServiceProvider } from "./providers/unstructuredService.pro
 import { ParseQuerySchema } from "./schema.js";
 import { getMappingByJobId, storeMapping, updateMappingByJobId } from "./util.js";
 import { AppError } from "../../lib/errorHandler.js";
-import { db } from "../../prisma/db.js";
-import { evaluate } from "./evaluater.js";
+import { db } from "@my-nx-repo/db";
+import { evaluate } from "../evaluater/index.js";
 
 const services = {
   DATALAB: new DatalabServiceProvider(),

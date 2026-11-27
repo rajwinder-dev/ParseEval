@@ -1,5 +1,5 @@
 import { Multipart } from "@fastify/multipart";
-import { db } from "../../prisma/db.js";
+import { db } from "@my-nx-repo/db";
 import { Provider } from "./schema.js";
 import { ProviderMappingUpdate, RawRun } from "./types.js";
 
