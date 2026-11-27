@@ -3,7 +3,7 @@ const num = (v: string | undefined, d: number) => {
   return Number.isFinite(n) && v !== undefined && v !== '' ? n : d;
 };
 
-export const MOCK_API = false;
+export const MOCK_API = true;
 export const config = {
   env: process.env.NODE_ENV ?? 'development',
   host: process.env.HOST ?? '0.0.0.0',

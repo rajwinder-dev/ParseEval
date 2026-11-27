@@ -6,8 +6,8 @@
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "scripts": {
-    "migrate": "pnpm prisma db update",
-    "generate": "pnpm prisma contract emit"
+    "update": "pnpm prisma db update",
+    "emit": "pnpm prisma contract emit"
   },
   "dependencies": {
     "@prisma/orm-postgres": "8.0.0-rc.23",

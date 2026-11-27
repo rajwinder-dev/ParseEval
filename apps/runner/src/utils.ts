@@ -22,6 +22,10 @@ export const jobs: Job[] = (Object.entries(providers) as [ProviderName, Provider
 
 export const label = (job: Job): string => `${job.provider} ${JSON.stringify(job.params)}`;
 
+/** Same as label, prefixed with the document name when the job has one. */
+export const docLabel = (job: Job & { documentName?: string }): string =>
+  job.documentName ? `${job.documentName} | ${label(job)}` : label(job);
+
 export function errorInfo(err: unknown): unknown {
   if (axios.isAxiosError(err)) {
     return (err as AxiosError).response?.data ?? err.message;

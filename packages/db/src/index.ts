@@ -1,3 +1,3 @@
-export * from './prisma/db.ts';
+export * from './prisma/db.js';
 
 export { isStructuredError } from '@prisma/orm-postgres/utils/structured-error';

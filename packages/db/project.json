@@ -5,14 +5,46 @@
   "projectType": "library",
   "tags": [],
   "targets": {
+    "emit": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/src/prisma/**/*.prisma",
+        "{projectRoot}/prisma.config.ts"
+      ],
+      "outputs": [
+        "{projectRoot}/src/prisma/contract.json",
+        "{projectRoot}/src/prisma/contract.d.ts"
+      ],
+      "options": {
+        "command": "pnpm prisma contract emit",
+        "cwd": "packages/db"
+      }
+    },
     "build": {
       "executor": "@nx/js:tsc",
+      "dependsOn": ["emit"],
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/packages/db",
         "main": "packages/db/src/index.ts",
         "tsConfig": "packages/db/tsconfig.lib.json",
-        "assets": ["packages/db/*.md"]
+        "assets": [
+          "packages/db/*.md",
+          {
+            "input": "packages/db/src/prisma",
+            "glob": "contract.{json,d.ts}",
+            "output": "src/prisma"
+          }
+        ]
+      }
+    },
+    "update": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["emit"],
+      "options": {
+        "command": "pnpm prisma db update",
+        "cwd": "packages/db"
       }
     }
   }

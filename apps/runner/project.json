@@ -7,7 +7,14 @@
     "run": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx --conditions=development src/main.ts {args.task}",
+        "command": "tsx --conditions=development src/main.ts --mode run",
+        "cwd": "apps/runner"
+      }
+    },
+    "pool": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx --conditions=development src/main.ts --mode pool",
         "cwd": "apps/runner"
       }
     },

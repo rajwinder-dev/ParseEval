@@ -47,6 +47,7 @@ model ProviderMapping {
   createdAt          DateTime @default(now())
   parsedJson         Json?
   manualJson         Json?
+  documentName       String?
   pageCount          Int?
   costUnit           String?
   costPerPage        Float?
