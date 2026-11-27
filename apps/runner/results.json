@@ -1,0 +1,703 @@
+[
+  {
+    "provider": "DATALAB",
+    "params": {
+      "parseMode": "fast",
+      "extractionMode": "turbo"
+    },
+    "jobId": "IbpnZ0NSZ8rV9HiirGwXxw",
+    "status": "done",
+    "ms": 8593,
+    "data": {
+      "provider": "DATALAB",
+      "jobId": "IbpnZ0NSZ8rV9HiirGwXxw",
+      "cached": true,
+      "result": {
+        "extracted_response": {
+          "progress_percent": 100,
+          "status": "complete",
+          "result_url": null,
+          "expires_in": null,
+          "output_format": "json",
+          "chunks": null,
+          "json": null,
+          "markdown": null,
+          "html": null,
+          "extraction_schema_json": "{\"invoice_id\": \"INV-2026-0020\", \"vendor\": \"Bluth Development Company LLC\", \"vendor_country\": \"GB\", \"vendor_address\": {\"street\": \"19 Whitcomb-Stead Mews\", \"postal_code\": \"E1 6BG\", \"city\": \"London\"}, \"recipient\": \"Mittelstand Digital Solutions GmbH\", \"recipient_country\": \"DE\", \"recipient_address\": {\"street\": \"Roggenfeldallee 42\", \"postal_code\": \"60311\", \"city\": \"Frankfurt am Main\"}, \"date\": \"2026-01-02\", \"due_date\": \"2026-01-16\", \"line_items\": [{\"description\": \"Travel expenses (Frankfurt\\u2013Z\\u00fcrich)\", \"quantity\": 1, \"unit_price\": \"19,961.00\", \"vat_rate\": null, \"amount\": \"19,961.00\"}, {\"description\": \"Database optimisation retainer \\u2014 March\", \"quantity\": 5, \"unit_price\": \"793.50\", \"vat_rate\": null, \"amount\": \"3,967.50\"}, {\"description\": \"Retainer fee \\u2014 ongoing counsel\", \"quantity\": 4, \"unit_price\": \"37,716.10\", \"vat_rate\": null, \"amount\": \"150,864.40\"}, {\"description\": \"Server maintenance \\u2014 March 2026\", \"quantity\": 4, \"unit_price\": \"33,219.10\", \"vat_rate\": null, \"amount\": \"132,876.40\"}, {\"description\": \"Consulting hours \\u2014 Senior Partner\", \"quantity\": 1, \"unit_price\": \"12,345.40\", \"vat_rate\": null, \"amount\": \"12,345.40\"}, {\"description\": \"Annual subscription \\u2014 enterprise tier (unused features included)\", \"quantity\": 5, \"unit_price\": \"203.10\", \"vat_rate\": null, \"amount\": \"1,015.50\"}], \"subtotal\": \"321,030.20\", \"vat_rate\": null, \"vat_amount\": null, \"discount\": null, \"discount_amount\": \"0.00\", \"total\": \"321,030.20\", \"currency\": \"EUR\", \"payment_terms\": \"Payable within 14 days\", \"bank_details\": \"HSBC UK | IBAN: GB33 6619 2995 6320 3116 09 | BIC: HBUKGB4BXXX\", \"variants\": {\"vat_variant\": \"reverse_charge\", \"discount_variant\": null, \"number_format\": \"decimal\", \"layout\": \"standard\", \"consistency\": \"consistent\", \"edge_case\": \"reverse_charge\"}, \"rendered_subtotal\": \"EUR 321,030.20\", \"rendered_total\": \"EUR 321,030.20\", \"error_note\": null, \"is_credit_note\": false}",
+          "extraction_score_average": null,
+          "extraction_scoring_status": null,
+          "extraction_mode": "turbo",
+          "segmentation_results": null,
+          "segmentation_schema": null,
+          "images": null,
+          "metadata": null,
+          "success": true,
+          "error": null,
+          "parse_quality_score": null,
+          "page_count": 1,
+          "total_cost": 0.6,
+          "cost_breakdown": {
+            "final_cost_cents": 0.6
+          },
+          "runtime": 2.303541660308838,
+          "checkpoint_id": null,
+          "versions": null
+        },
+        "extracted_request": {
+          "id": "IbpnZ0NSZ8rV9HiirGwXxw"
+        }
+      },
+      "evalution": {
+        "score": 0.7576,
+        "recall": 0.7576,
+        "precision": 0.8862,
+        "f1": 0.8169,
+        "strict": 0.629,
+        "counts": {
+          "matched": 53,
+          "missing": 9,
+          "extra": 0
+        },
+        "bySection": {
+          "invoice_id": 1,
+          "vendor": 1,
+          "vendor_country": 1,
+          "vendor_address": 1,
+          "recipient": 1,
+          "recipient_country": 1,
+          "recipient_address": 1,
+          "date": 1,
+          "due_date": 1,
+          "line_items": 0.7628,
+          "subtotal": 0.9,
+          "vat_rate": 0,
+          "vat_amount": 0,
+          "discount": 1,
+          "discount_amount": 1,
+          "total": 0.9,
+          "currency": 1,
+          "payment_terms": 1,
+          "bank_details": 1,
+          "variants": 0.1667,
+          "rendered_subtotal": 0.6429,
+          "rendered_total": 0.6429,
+          "error_note": 1,
+          "is_credit_note": 1
+        },
+        "leaves": [
+          {
+            "path": "invoice_id",
+            "schemaPath": "invoice_id",
+            "kind": "match",
+            "rule": "string",
+            "expected": "INV-2026-0020",
+            "actual": "INV-2026-0020",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "vendor",
+            "schemaPath": "vendor",
+            "kind": "match",
+            "rule": "string",
+            "expected": "Bluth Development Company LLC",
+            "actual": "Bluth Development Company LLC",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "vendor_country",
+            "schemaPath": "vendor_country",
+            "kind": "match",
+            "rule": "string",
+            "expected": "GB",
+            "actual": "GB",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "vendor_address.street",
+            "schemaPath": "vendor_address.street",
+            "kind": "match",
+            "rule": "string",
+            "expected": "19 Whitcomb-Stead Mews",
+            "actual": "19 Whitcomb-Stead Mews",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "vendor_address.postal_code",
+            "schemaPath": "vendor_address.postal_code",
+            "kind": "match",
+            "rule": "string",
+            "expected": "E1 6BG",
+            "actual": "E1 6BG",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "vendor_address.city",
+            "schemaPath": "vendor_address.city",
+            "kind": "match",
+            "rule": "string",
+            "expected": "London",
+            "actual": "London",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "recipient",
+            "schemaPath": "recipient",
+            "kind": "match",
+            "rule": "string",
+            "expected": "Mittelstand Digital Solutions GmbH",
+            "actual": "Mittelstand Digital Solutions GmbH",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "recipient_country",
+            "schemaPath": "recipient_country",
+            "kind": "match",
+            "rule": "string",
+            "expected": "DE",
+            "actual": "DE",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "recipient_address.street",
+            "schemaPath": "recipient_address.street",
+            "kind": "match",
+            "rule": "string",
+            "expected": "Roggenfeldallee 42",
+            "actual": "Roggenfeldallee 42",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "recipient_address.postal_code",
+            "schemaPath": "recipient_address.postal_code",
+            "kind": "match",
+            "rule": "string",
+            "expected": "60311",
+            "actual": "60311",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "recipient_address.city",
+            "schemaPath": "recipient_address.city",
+            "kind": "match",
+            "rule": "string",
+            "expected": "Frankfurt am Main",
+            "actual": "Frankfurt am Main",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "date",
+            "schemaPath": "date",
+            "kind": "match",
+            "rule": "date",
+            "expected": "2026-01-02",
+            "actual": "2026-01-02",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "due_date",
+            "schemaPath": "due_date",
+            "kind": "match",
+            "rule": "date",
+            "expected": "2026-01-16",
+            "actual": "2026-01-16",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[1].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Database optimisation retainer — March",
+            "actual": "Database optimisation retainer — March",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[1].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 5,
+            "actual": 5,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[1].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "793.50",
+            "actual": "793.50",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[1].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[1].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "3967.50",
+            "actual": "3,967.50",
+            "score": 0.875,
+            "weight": 1
+          },
+          {
+            "path": "line_items[5].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Annual subscription — enterprise tier (unused features included)",
+            "actual": "Annual subscription — enterprise tier (unused features included)",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[5].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 5,
+            "actual": 5,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[5].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "203.10",
+            "actual": "203.10",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[5].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[5].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "1015.50",
+            "actual": "1,015.50",
+            "score": 0.875,
+            "weight": 1
+          },
+          {
+            "path": "line_items[2].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Retainer fee — ongoing counsel",
+            "actual": "Retainer fee — ongoing counsel",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[2].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 4,
+            "actual": 4,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[2].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "37716.10",
+            "actual": "37,716.10",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "line_items[2].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[2].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "150864.40",
+            "actual": "150,864.40",
+            "score": 0.9,
+            "weight": 1
+          },
+          {
+            "path": "line_items[3].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Server maintenance — March 2026",
+            "actual": "Server maintenance — March 2026",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[3].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 4,
+            "actual": 4,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[3].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "33219.10",
+            "actual": "33,219.10",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "line_items[3].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[3].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "132876.40",
+            "actual": "132,876.40",
+            "score": 0.9,
+            "weight": 1
+          },
+          {
+            "path": "line_items[0].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Travel expenses (Frankfurt–Zürich)",
+            "actual": "Travel expenses (Frankfurt–Zürich)",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[0].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 1,
+            "actual": 1,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[0].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "19961.00",
+            "actual": "19,961.00",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "line_items[0].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[0].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "19961.00",
+            "actual": "19,961.00",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "line_items[4].description",
+            "schemaPath": "line_items[].description",
+            "kind": "match",
+            "rule": "text",
+            "expected": "Consulting hours — Senior Partner",
+            "actual": "Consulting hours — Senior Partner",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[4].quantity",
+            "schemaPath": "line_items[].quantity",
+            "kind": "match",
+            "rule": "number",
+            "expected": 1,
+            "actual": 1,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "line_items[4].unit_price",
+            "schemaPath": "line_items[].unit_price",
+            "kind": "match",
+            "rule": "string",
+            "expected": "12345.40",
+            "actual": "12,345.40",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "line_items[4].vat_rate",
+            "schemaPath": "line_items[].vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "line_items[4].amount",
+            "schemaPath": "line_items[].amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "12345.40",
+            "actual": "12,345.40",
+            "score": 0.8888888888888888,
+            "weight": 1
+          },
+          {
+            "path": "subtotal",
+            "schemaPath": "subtotal",
+            "kind": "match",
+            "rule": "string",
+            "expected": "321030.20",
+            "actual": "321,030.20",
+            "score": 0.9,
+            "weight": 1
+          },
+          {
+            "path": "vat_rate",
+            "schemaPath": "vat_rate",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "vat_amount",
+            "schemaPath": "vat_amount",
+            "kind": "missing",
+            "rule": null,
+            "expected": "0.00",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "discount",
+            "schemaPath": "discount",
+            "kind": "match",
+            "rule": null,
+            "expected": null,
+            "actual": null,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "discount_amount",
+            "schemaPath": "discount_amount",
+            "kind": "match",
+            "rule": "string",
+            "expected": "0.00",
+            "actual": "0.00",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "total",
+            "schemaPath": "total",
+            "kind": "match",
+            "rule": "string",
+            "expected": "321030.20",
+            "actual": "321,030.20",
+            "score": 0.9,
+            "weight": 1
+          },
+          {
+            "path": "currency",
+            "schemaPath": "currency",
+            "kind": "match",
+            "rule": "string",
+            "expected": "EUR",
+            "actual": "EUR",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "payment_terms",
+            "schemaPath": "payment_terms",
+            "kind": "match",
+            "rule": "string",
+            "expected": "Payable within 14 days",
+            "actual": "Payable within 14 days",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "bank_details",
+            "schemaPath": "bank_details",
+            "kind": "match",
+            "rule": "string",
+            "expected": "HSBC UK | IBAN: GB33 6619 2995 6320 3116 09 | BIC: HBUKGB4BXXX",
+            "actual": "HSBC UK | IBAN: GB33 6619 2995 6320 3116 09 | BIC: HBUKGB4BXXX",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "variants.vat_variant",
+            "schemaPath": "variants.vat_variant",
+            "kind": "match",
+            "rule": "string",
+            "expected": "implicit_rate_stated",
+            "actual": "reverse_charge",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "variants.discount_variant",
+            "schemaPath": "variants.discount_variant",
+            "kind": "missing",
+            "rule": null,
+            "expected": "none",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "variants.number_format",
+            "schemaPath": "variants.number_format",
+            "kind": "match",
+            "rule": "string",
+            "expected": "english",
+            "actual": "decimal",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "variants.layout",
+            "schemaPath": "variants.layout",
+            "kind": "match",
+            "rule": "string",
+            "expected": "table",
+            "actual": "standard",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "variants.consistency",
+            "schemaPath": "variants.consistency",
+            "kind": "match",
+            "rule": "string",
+            "expected": "correct",
+            "actual": "consistent",
+            "score": 0,
+            "weight": 1
+          },
+          {
+            "path": "variants.edge_case",
+            "schemaPath": "variants.edge_case",
+            "kind": "match",
+            "rule": "string",
+            "expected": "reverse_charge",
+            "actual": "reverse_charge",
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "rendered_subtotal",
+            "schemaPath": "rendered_subtotal",
+            "kind": "match",
+            "rule": "string",
+            "expected": "321030.20",
+            "actual": "EUR 321,030.20",
+            "score": 0.6428571428571428,
+            "weight": 1
+          },
+          {
+            "path": "rendered_total",
+            "schemaPath": "rendered_total",
+            "kind": "match",
+            "rule": "string",
+            "expected": "321030.20",
+            "actual": "EUR 321,030.20",
+            "score": 0.6428571428571428,
+            "weight": 1
+          },
+          {
+            "path": "error_note",
+            "schemaPath": "error_note",
+            "kind": "match",
+            "rule": null,
+            "expected": null,
+            "actual": null,
+            "score": 1,
+            "weight": 1
+          },
+          {
+            "path": "is_credit_note",
+            "schemaPath": "is_credit_note",
+            "kind": "match",
+            "rule": "string",
+            "expected": false,
+            "actual": false,
+            "score": 1,
+            "weight": 1
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,74 @@
+// use prisma-8
+
+enum Provider {
+  DATALAB
+  LLMAINDEX
+  REDUCTO
+  UNSTRUCTURED
+  UNSILOED
+  EXTEND
+
+  @@type("pg/text@1")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  username  String?
+  name      String?
+  posts     Post[]
+  createdAt DateTime @default(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String?
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  Int
+  createdAt DateTime @default(now())
+  updatedAt temporal.UpdatedAt
+}
+
+model ProviderMapping {
+  id                 Int      @id @default(autoincrement())
+  jobId              String
+  provider           Provider
+  parsed_request     Json?
+  parsed_response    Json?
+  extracted_request  Json?
+  extracted_response Json?
+
+  parseMode          String?
+  extractionMode     String?
+  tire               String?
+  isParsed           Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  parsedJson         Json?
+  manualJson         Json?
+  pageCount          Int?
+  costUnit           String?
+  costPerPage        Float?
+  runtimeMs          Float?
+  wallClockMs        Int?
+  confidence         Float?
+  updatedAt temporal.UpdatedAt
+
+  score           Float?
+  recall          Float?
+  precision       Float?
+  f1              Float?
+  strict          Float?
+  matchedCount    Int?
+  missingCount    Int?
+  extraCount      Int?
+  bySection       Json?     // { skills: 0.41, tables: 1, ... }
+  leaves          Json?     // per-field detail for debugging
+  evalVersion     String?   // bump when CONFIG changes
+  evaluatedAt     DateTime?
+
+  totalCost       Float?    // you have costPerPage but not the total
+  @@unique([jobId, provider])
+  @@index([jobId])
+}
