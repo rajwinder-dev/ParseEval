@@ -1,0 +1,20 @@
+{
+  "name": "my-nx-repo",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "postinstall": "nx run-many -t build -p types config",
+    "api": "nx serve api",
+    "runner": "nx run runner:run",
+    "build": "nx run-many -t build",
+    "typecheck": "nx run-many -t typecheck",
+    "build:libs": "nx run-many -t build -p types config"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "nx": "^21.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
