@@ -1,6 +1,6 @@
 import axios, { AxiosError } from "axios";
 import { Job, Params, ProviderName, ProviderOptions } from "./types.js";
-import { providers } from "@my-nx-repo/config";
+import { providers } from "@ocr-banchmark/config";
 
 export function combinations(options: ProviderOptions): Params[] {
   const keys = Object.keys(options);

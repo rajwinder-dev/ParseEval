@@ -1,7 +1,7 @@
 import pLimit from "p-limit";
 import { setTimeout as sleep } from "node:timers/promises";
 import { JobResult, PollCheck, PollResponse, SubmittedJob } from "../types.js";
-import { MAX_WAIT_MS, POLL_CONCURRENCY, POLL_INTERVAL_MS } from "@my-nx-repo/config";
+import { MAX_WAIT_MS, POLL_CONCURRENCY, POLL_INTERVAL_MS } from "@ocr-banchmark/config";
 import { docLabel, errorInfo } from "../utils.js";
 import { http } from "../lib/axios.js";
 

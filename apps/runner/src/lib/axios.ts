@@ -1,4 +1,4 @@
-import { baseURL } from "@my-nx-repo/config";
+import { baseURL } from "@ocr-banchmark/config";
 import axios from "axios";
 
 export const http = axios.create({

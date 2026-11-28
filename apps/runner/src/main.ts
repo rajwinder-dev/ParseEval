@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import pLimit from "p-limit";
 import { JobResult, ProviderName, SubmittedJob } from "./types.js";
-import { POLL_INTERVAL_MS, SUBMIT_CONCURRENCY } from "@my-nx-repo/config";
+import { POLL_INTERVAL_MS, SUBMIT_CONCURRENCY } from "@ocr-banchmark/config";
 import { jobs } from "./utils.js";
 import { submit } from "./tasks/submitRequest.js";
 import { pollUntilDone } from "./tasks/poolRequest.js";

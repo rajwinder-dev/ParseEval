@@ -4,7 +4,6 @@ import helmet from "@fastify/helmet";
 import { config } from "./config.js";
 import healthRoutes from "./routes/health.js";
 import pdfparserRouter from "./module/pdfParser/router.js";
-import usersRoutes from "./routes/users.js";
 import db from "./plugins/db.js";
 import { TypeBoxTypeProvider } from "@fastify/type-provider-typebox";
 import fastifyMultipart from "@fastify/multipart";
@@ -31,7 +30,6 @@ export async function buildApp(opts: FastifyServerOptions = {}) {
   await app.register(db);
   await app.register(healthRoutes);
 
-  await app.register(usersRoutes, { prefix: "/users" });
   await app.register(pdfparserRouter, { prefix: "/parse" });
   return app;
 }

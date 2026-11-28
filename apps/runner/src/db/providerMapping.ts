@@ -1,7 +1,6 @@
-// Space for the DB layer. Move into @my-nx-repo/db next to updateMappingByJobId if you prefer.
-// import { db } from "@my-nx-repo/db";
 
-/** Columns the runner needs from ProviderMapping. */
+import { db } from 'packages/db/dist/index.js';
+
 export interface ProviderMappingDbRow {
   jobId: string;
   provider: string;
@@ -20,7 +19,6 @@ export interface ProviderMappingRow {
   manualJson: unknown | null;
 }
 
-/** Rebuild the params object the API was called with from the nullable columns. */
 export function rowToParams(row: ProviderMappingDbRow): Record<string, string> {
   const params: Record<string, string> = {};
   if (row.parseMode) params.parseMode = row.parseMode;
@@ -29,15 +27,12 @@ export function rowToParams(row: ProviderMappingDbRow): Record<string, string> {
   return params;
 }
 
-/** Pool mode source: every mapping where isParsed is true (instead of one jobId). */
 export async function getParsedMappings(): Promise<ProviderMappingRow[]> {
-  // const rows: ProviderMappingDbRow[] = await db.orm.public.ProviderMapping
-  //   .where({ isParsed: true })
-  //   .select("jobId", "provider", "parseMode", "extractionMode", "tire", "documentName", "manualJson");
-  const rows: ProviderMappingDbRow[] = [];
-  throw new Error("DB not connected yet: implement getParsedMappings()");
+  const data = await db.orm.public.ProviderMapping.where({
+    isParsed: true,
+  }).all();
 
-  return rows.map((r) => ({
+  return data.map((r) => ({
     jobId: r.jobId,
     provider: r.provider,
     params: rowToParams(r),

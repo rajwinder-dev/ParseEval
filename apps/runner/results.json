@@ -1,14 +1,268 @@
 [
   {
-    "documentName": "document",
+    "documentName": "(unknown)",
     "provider": "DATALAB",
     "params": {
       "parseMode": "fast",
       "extractionMode": "turbo"
     },
-    "jobId": "2f3aeec0-793d-49fd-b5d4-6bb433b3ea74",
+    "jobId": "IbpnZ0NSZ8rV9HiirGwXxw",
     "status": "done",
-    "ms": 63,
+    "ms": 37,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "LLMAINDEX",
+    "params": {
+      "tire": "cost_effective"
+    },
+    "jobId": "ext-murk6axsn7pkdecn5picwwo6vhc0",
+    "status": "done",
+    "ms": 40,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "EXTEND",
+    "params": {
+      "tire": "extraction_performance"
+    },
+    "jobId": "exr_YeKH9pdRJvRJ3Izbk7uTx",
+    "status": "done",
+    "ms": 42,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "UNSILOED",
+    "params": {
+      "parseMode": "agentic_lite"
+    },
+    "jobId": "33877488-b0c1-4206-bc59-ed521ed3ba36",
+    "status": "done",
+    "ms": 43,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "DATALAB",
+    "params": {
+      "parseMode": "fast",
+      "extractionMode": "turbo"
+    },
+    "jobId": "rK1GOePKss5kWtIhuSSR7Q",
+    "status": "done",
+    "ms": 44,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "REDUCTO",
+    "params": {
+      "tire": "r-1"
+    },
+    "jobId": "e117b846-ef72-4453-82bf-5065b0384c11",
+    "status": "done",
+    "ms": 45,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "LLMAINDEX",
+    "params": {
+      "tire": "turbo"
+    },
+    "jobId": "ext-znyho6v2eieh6yg7oh2iwkslcq8w",
+    "status": "done",
+    "ms": 46,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "LLMAINDEX",
+    "params": {
+      "tire": "turbo"
+    },
+    "jobId": "ext-3kj5ay2irn0jx9n2rk8ekuhig4ak",
+    "status": "done",
+    "ms": 48,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "UNSILOED",
+    "params": {
+      "parseMode": "agentic_lite"
+    },
+    "jobId": "1cfb741f-2bac-4579-91ea-fefe6489f830",
+    "status": "done",
+    "ms": 50,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "REDUCTO",
+    "params": {
+      "tire": "r-1"
+    },
+    "jobId": "e63a5058-52b1-4e4a-aa26-7c934da40496",
+    "status": "done",
+    "ms": 52,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "DATALAB",
+    "params": {
+      "parseMode": "fast",
+      "extractionMode": "turbo"
+    },
+    "jobId": "a5svm9GxNO3XY9kI3m_DHA",
+    "status": "done",
+    "ms": 52,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "REDUCTO",
+    "params": {
+      "tire": "r-1"
+    },
+    "jobId": "f51b0410-8bef-4e4a-a63f-fdb2447559c9",
+    "status": "done",
+    "ms": 53,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "LLMAINDEX",
+    "params": {
+      "tire": "cost_effective"
+    },
+    "jobId": "ext-b7orqxzxs057h6xi7ogh8sbhvf4r",
+    "status": "done",
+    "ms": 53,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "EXTEND",
+    "params": {
+      "tire": "extraction_light"
+    },
+    "jobId": "exr_wj8YHptbw4FStZDy1Ge0f",
+    "status": "done",
+    "ms": 54,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "EXTEND",
+    "params": {
+      "tire": "extraction_light"
+    },
+    "jobId": "exr_C85ftlRiuUPXFPYUgKPlR",
+    "status": "done",
+    "ms": 55,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "EXTEND",
+    "params": {
+      "tire": "extraction_performance"
+    },
+    "jobId": "exr_HeiEXQxVoBoDOiEodUxA0",
+    "status": "done",
+    "ms": 55,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "UNSILOED",
+    "params": {
+      "parseMode": "agentic_lite"
+    },
+    "jobId": "c109074f-2a24-42c4-9230-176672cd78ab",
+    "status": "done",
+    "ms": 55,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "UNSILOED",
+    "params": {
+      "parseMode": "agentic_lite"
+    },
+    "jobId": "0e69b34e-5d86-468b-a0e2-7a96b9d3fa5b",
+    "status": "done",
+    "ms": 56,
+    "data": {
+      "cached": true,
+      "MOCK_API": true
+    }
+  },
+  {
+    "documentName": "(unknown)",
+    "provider": "REDUCTO",
+    "params": {
+      "tire": "r-1-mini"
+    },
+    "jobId": "70541d4e-94db-40e6-bc34-69b8e25d6a17",
+    "status": "done",
+    "ms": 56,
     "data": {
       "cached": true,
       "MOCK_API": true

@@ -1,6 +1,6 @@
 
 import { FastifyPluginAsync } from 'fastify';
-import { db } from '@my-nx-repo/db';
+import { db } from '@ocr-banchmark/db';
 
 const healthRoutes: FastifyPluginAsync = async (app) => {
   app.get('/', async (_request, reply) => {

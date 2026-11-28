@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin';
-import { db } from '@my-nx-repo/db';
+import { db } from '@ocr-banchmark/db';
 
 declare module 'fastify' {
   interface FastifyInstance {

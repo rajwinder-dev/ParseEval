@@ -1,85 +1,14 @@
-import { MulterFile } from "../../types/multer.type.js";
-import { DatalabServiceProvider } from "./providers/datalabService.provider.js";
-import { ExtendServiceProvider } from "./providers/extendService.provider.js";
-import { LlamaServiceProvider } from "./providers/llmaIndexService.provider.js";
-import { ReductoServiceProvider } from "./providers/rediuctoService.provider.js";
-import { UnsiloedService } from "./providers/unsiloadService.provider.js";
-import { UnstructuredServiceProvider } from "./providers/unstructuredService.provider.js";
-import { ParseQuerySchema } from "./schema.js";
-import { getMappingByJobId, storeMapping, updateMappingByJobId } from "./util.js";
-import { AppError } from "../../lib/errorHandler.js";
-import { db } from "@my-nx-repo/db";
-import { evaluate } from "../evaluater/index.js";
-
-const services = {
-  DATALAB: new DatalabServiceProvider(),
-  LLMAINDEX: new LlamaServiceProvider(),
-  REDUCTO: new ReductoServiceProvider(),
-  UNSTRUCTURED: new UnstructuredServiceProvider(),
-  UNSILOED: new UnsiloedService(),
-  EXTEND: new ExtendServiceProvider(),
-} as const;
-
-// ───────────────────────── Evaluation helpers ─────────────────────────
-
-/** Bump when CONFIG in evaluater.ts changes. Rows scored with an older version get re-scored. */
-const EVAL_VERSION = "v1";
-
-type MappingRow = NonNullable<Awaited<ReturnType<typeof getMappingByJobId>>>;
-
-/** Runs evaluate() and returns both the DB fields and the API response shape. */
-const runEvaluation = (parsedJson: unknown, manualJson: unknown) => {
-  const { score, recall, precision, f1, strict, counts, bySection, leaves } =
-    evaluate(parsedJson, manualJson);
-
-  const fields = {
-    manualJson,
-    score,
-    recall,
-    precision,
-    f1,
-    strict,
-    matchedCount: counts.matched,
-    missingCount: counts.missing,
-    extraCount: counts.extra,
-    bySection,
-    leaves,
-    evalVersion: EVAL_VERSION,
-    evaluatedAt: new Date(),
-  };
-
-  const evaluation = {
-    score,
-    recall,
-    precision,
-    f1,
-    strict,
-    counts: {
-      matched: counts.matched,
-      missing: counts.missing,
-      extra: counts.extra,
-    },
-    bySection,
-    leaves,
-  };
-
-  return { fields, evaluation };
-};
-
-const evaluationFromRow = (row: MappingRow) => ({
-  score: row.score,
-  recall: row.recall,
-  precision: row.precision,
-  f1: row.f1,
-  strict: row.strict,
-  counts: {
-    matched: row.matchedCount,
-    missing: row.missingCount,
-    extra: row.extraCount,
-  },
-  bySection: row.bySection,
-  leaves: row.leaves,
-});
+import { MulterFile } from '../../types/multer.type.js';
+import { ParseQuerySchema } from './schema.js';
+import {
+  getMappingByJobId,
+  storeMapping,
+  updateMappingByJobId,
+} from './util.js';
+import { AppError } from '../../lib/errorHandler.js';
+import { db } from '@ocr-banchmark/db';
+import { evaluationFromRow, runEvaluation } from '../evaluater/index.js';
+import { getService } from './providerFactory.js';
 
 // ───────────────────────── Service ─────────────────────────
 
@@ -88,21 +17,46 @@ export class pdfParserService {
     file: MulterFile,
     buffer: Buffer,
     config: ParseQuerySchema,
-    requiredSchema: unknown,
+    requiredSchema: unknown
   ) {
     switch (config.provider) {
-      case "DATALAB":
-        return services.DATALAB.submit(file, buffer, requiredSchema, config);
-      case "LLMAINDEX":
-        return services.LLMAINDEX.submit(file, buffer, requiredSchema, config);
-      case "REDUCTO":
-        return services.REDUCTO.submit(file, buffer, requiredSchema, config);
-      case "UNSTRUCTURED":
-        return services.UNSTRUCTURED.submit(file, buffer, requiredSchema);
-      case "UNSILOED":
-        return services.UNSILOED.submit(file, buffer, requiredSchema, config);
-      case "EXTEND":
-        return services.EXTEND.submit(file, buffer, requiredSchema, config);
+      case 'DATALAB':
+        return getService('DATALAB').submit(
+          file,
+          buffer,
+          requiredSchema,
+          config
+        );
+      case 'LLMAINDEX':
+        return getService('LLMAINDEX').submit(
+          file,
+          buffer,
+          requiredSchema,
+          config
+        );
+      case 'REDUCTO':
+        return getService('REDUCTO').submit(
+          file,
+          buffer,
+          requiredSchema,
+          config
+        );
+      case 'UNSTRUCTURED':
+        return getService('UNSTRUCTURED').submit(file, buffer, requiredSchema);
+      case 'UNSILOED':
+        return getService('UNSILOED').submit(
+          file,
+          buffer,
+          requiredSchema,
+          config
+        );
+      case 'EXTEND':
+        return getService('EXTEND').submit(
+          file,
+          buffer,
+          requiredSchema,
+          config
+        );
     }
   }
 
@@ -121,7 +75,7 @@ export class pdfParserService {
       file,
       buffer,
       config,
-      requiredSchema,
+      requiredSchema
     );
     await storeMapping({
       provider: config.provider,
@@ -138,7 +92,7 @@ export class pdfParserService {
     compareJSON?: unknown;
   }) => {
     const data = await getMappingByJobId(jobId);
-    if (!data) throw new AppError(404, "JobID not found", "NOT_FOUND");
+    if (!data) throw new AppError(404, 'JobID not found', 'NOT_FOUND');
 
     if (data.isParsed && data.extracted_response) {
       let evaluation: ReturnType<typeof evaluationFromRow> | null = null;
@@ -168,14 +122,7 @@ export class pdfParserService {
       };
     }
 
-    const service = services[data.provider];
-    if (!service) {
-      throw new AppError(
-        500,
-        `Unsupported provider: ${data.provider}`,
-        "INVALID_PROVIDER",
-      );
-    }
+    const service = getService(data.provider);
 
     const result = await service.result(jobId);
 
@@ -184,10 +131,7 @@ export class pdfParserService {
 
     if (result?.extracted_response && result.isParsed) {
       try {
-        ev = runEvaluation(
-          result.normalized.json,
-          data.manualJson ,
-        );
+        ev = runEvaluation(result.normalized.json, data.manualJson);
       } catch (err) {
         console.error(`[evaluate] failed for job ${jobId}`, err);
       }
@@ -227,13 +171,13 @@ export class pdfParserService {
 
     const parsingResults = await Promise.all(
       results.map((data) =>
-        pdfParserService.parsedPdfResult({ jobId: data.jobId }),
-      ),
+        pdfParserService.parsedPdfResult({ jobId: data.jobId })
+      )
     );
 
     return {
       isCachedAll: parsingResults.every(
-        (result) => result.info.cached === true,
+        (result) => result.info.cached === true
       ),
     };
   }

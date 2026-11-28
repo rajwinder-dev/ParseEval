@@ -1,5 +1,5 @@
 {
-  "name": "@my-nx-repo/db",
+  "name": "@ocr-banchmark/db",
   "version": "0.0.1",
   "private": true,
   "type": "module",
