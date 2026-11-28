@@ -8,13 +8,14 @@ import {
 } from "./datalab.types.js";
 import { NormalizedResult, ParsedResult, SubmitResult } from "../types.js";
 import { num, perPage, safeParse, secToMs, stripCitations } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export class DatalabServiceProvider {
   private readonly http: AxiosInstance;
   private readonly defaultParseMode: ParseMode = "accurate";
   private readonly defaultExtractionMode: ExtractionMode = "turbo";
 
-  constructor(apiKey = process.env.DATALAB_API_KEY) {
+  constructor(apiKey = providersEnv.datalabApiKey) {
     if (!apiKey) throw new Error("DATALAB_API_KEY is not configured");
 
     this.http = axios.create({

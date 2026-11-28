@@ -7,12 +7,13 @@ import {
 } from "./unstructured.types.js";
 import { NormalizedResult, ParsedResult, RawRun, SubmitResult } from "../types.js";
 import { num, resp, round } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export class UnstructuredServiceProvider {
   private readonly http: AxiosInstance;
   private readonly profile: UnstructuredProfile = "best";
 
-  constructor(apiKey = process.env.UNSTRUCTURED_API_KEY) {
+  constructor(apiKey = providersEnv.unstructuredApiKey) {
     if (!apiKey) throw new Error("UNSTRUCTURED_API_KEY is not configured");
 
     this.http = axios.create({

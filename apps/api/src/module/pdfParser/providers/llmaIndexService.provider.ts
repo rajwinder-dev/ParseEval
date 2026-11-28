@@ -2,6 +2,7 @@ import axios, { AxiosInstance } from "axios";
 import { LlamaindexResult, LlamaTier, llmaResponse } from "./llmaIndex.types.js";
 import { NormalizedResult, ParsedResult, RawRun, SubmitResult } from "../types.js";
 import { diffMs, num, perPage, resp, secToMs } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export interface MulterFile {
   originalname: string;
@@ -11,9 +12,9 @@ export interface MulterFile {
 
 export class LlamaServiceProvider {
   private readonly http: AxiosInstance;
-  private readonly projectId = process.env.LLAMA_PROJECT_ID;
+  private readonly projectId = providersEnv.llamaProjectId;
   private readonly defaultTier: LlamaTier = "turbo";
-  constructor(apiKey = process.env.LLAMA_PARSE_KEY) {
+  constructor(apiKey = providersEnv.llamaParseKey) {
     if (!apiKey) throw new Error("LLAMA_PARSE_KEY is not configured");
 
     this.http = axios.create({

@@ -2,6 +2,7 @@ import axios, { AxiosInstance } from "axios";
 import { UnsiloedJob, UnsiloedMode, UnsiloedSubmit } from "./unsiload.types.js";
 import { NormalizedResult, ParsedResult, RawRun, SubmitResult } from "../types.js";
 import { diffMs, num, perPage, resp, unwrapScored } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export interface MulterFile {
   originalname: string;
@@ -32,7 +33,7 @@ export class UnsiloedService {
   private readonly http: AxiosInstance;
   private readonly mode: UnsiloedMode = "agentic_lite";
 
-  constructor(apiKey = process.env.UNSILOED_API_KEY) {
+  constructor(apiKey = providersEnv.unsiloedApiKey) {
     if (!apiKey) throw new Error("UNSILOED_API_KEY is not configured");
 
     this.http = axios.create({

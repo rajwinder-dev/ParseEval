@@ -7,6 +7,7 @@ import {
 } from "./extend.types.js";
 import { NormalizedResult, ParsedResult, RawRun, SubmitResult } from "../types.js";
 import { diffMs, num, perPage, resp } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export interface MulterFile {
   originalname: string;
@@ -18,7 +19,7 @@ export class ExtendServiceProvider {
   private readonly http: AxiosInstance;
   private readonly defaultBaseProcessor: baseProcesser =
     "extraction_performance";
-  constructor(apiKey = process.env.EXTEND_API_KEY) {
+  constructor(apiKey = providersEnv.extendApiKey) {
     if (!apiKey) throw new Error("EXTEND_API_KEY is not configured");
 
     this.http = axios.create({

@@ -7,6 +7,7 @@ import {
 } from "./rediucto.types.js";
 import { NormalizedResult, ParsedResult, RawRun, SubmitResult } from "../types.js";
 import { num, perPage, resp, secToMs } from "../util.js";
+import { providersEnv } from "../env.js";
 
 export interface MulterFile {
   originalname: string;
@@ -17,7 +18,7 @@ export interface MulterFile {
 export class ReductoServiceProvider {
   private readonly http: AxiosInstance;
   private readonly defaultModel: ReductoModel = "r-1-mini";
-  constructor(apiKey = process.env.REDUCTO_API_KEY) {
+  constructor(apiKey = providersEnv.reductoApiKey) {
     if (!apiKey) throw new Error("REDUCTO_API_KEY is not configured");
 
     this.http = axios.create({
