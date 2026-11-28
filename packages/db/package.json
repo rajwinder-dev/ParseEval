@@ -3,14 +3,22 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "main": "./src/index.js",
-  "types": "./src/index.d.ts",
-  "scripts": {
-    "update": "pnpm prisma db update",
-    "emit": "pnpm prisma contract emit"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
+  "files": [
+    "dist",
+    "src"
+  ],
   "dependencies": {
-    "@prisma/orm-postgres": "8.0.0-rc.23",
+    "@prisma/cli-engine": "^0.10.4",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
     "dotenv": "^18.0.10",
     "tslib": "^2.3.0"
   }

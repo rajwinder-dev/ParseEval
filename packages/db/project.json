@@ -22,22 +22,15 @@
       }
     },
     "build": {
-      "executor": "@nx/js:tsc",
-      "dependsOn": ["emit"],
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "dependsOn": ["^build"],
       "options": {
-        "outputPath": "dist/packages/db",
-        "main": "packages/db/src/index.ts",
-        "tsConfig": "packages/db/tsconfig.lib.json",
-        "assets": [
-          "packages/db/*.md",
-          {
-            "input": "packages/db/src/prisma",
-            "glob": "contract.{json,d.ts}",
-            "output": "src/prisma"
-          }
-        ]
-      }
+        "command": "tsc -p tsconfig.json && cp src/prisma/contract.json dist/prisma/ && cp src/prisma/contract.d.ts dist/prisma/",
+        "cwd": "packages/db"
+      },
+      "cache": true,
+      "inputs": ["production", "^production"],
+      "outputs": ["{projectRoot}/dist"]
     },
     "update": {
       "executor": "nx:run-commands",

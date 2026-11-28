@@ -10,8 +10,5 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "sourceMap": true,
-    "paths": {
-      "db": ["packages/db/src/index.ts"]
-    }
   }
 }

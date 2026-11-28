@@ -186,6 +186,13 @@
                   }
                 }
               },
+              "documentName": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "evalVersion": {
                 "nullable": true,
                 "type": {
@@ -419,6 +426,9 @@
                 },
                 "createdAt": {
                   "column": "createdAt"
+                },
+                "documentName": {
+                  "column": "documentName"
                 },
                 "evalVersion": {
                   "column": "evalVersion"
@@ -740,6 +750,11 @@
                     "precision": 3
                   }
                 },
+                "documentName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "evalVersion": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1012,7 +1027,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1c4687942e163cff10a03b4b3b78a6ecb7f9a598b3ceeb77d7ed9cca89139abd"
+    "storageHash": "5b3cf600c200d0532916f071b5496878245142e747f3d01afcdfd67159cbc49a"
   },
   "execution": {
     "executionHash": "34a2104b0e7d4754dd1b397119b0cd32fa7d33202544f77f04c58bd5280e637c",
@@ -1104,10 +1119,13 @@
       "insertOnConflictSkip": true,
       "insertOnConflictTarget": true,
       "insertOnConflictWithoutTarget": true,
+      "jsonAgg": true,
+      "jsonAggWithoutTruncation": true,
       "lateral": true,
       "lockNowait": true,
       "lockOf": true,
       "lockSkipLocked": true,
+      "outerReferencesInDerivedTables": true,
       "returning": true,
       "scalarList": true
     }

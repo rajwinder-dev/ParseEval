@@ -4,7 +4,7 @@ import axios, { AxiosError } from "axios";
 import type { FastifyError, FastifyInstance, FastifyRequest } from "fastify";
 
 import { AppError } from "../lib/errorHandler.js";
-import { isStructuredError } from "db";
+import { isStructuredError } from "@my-nx-repo/db";
 
 const isProd = process.env.NODE_ENV === "production";
 
