@@ -7,7 +7,7 @@ import { pdfParserService } from "./service.js";
 import { getMultipartFieldValue, validateDatalabSchema } from "./util.js";
 import { AppError } from "../../lib/errorHandler.js";
 import { Type } from "@sinclair/typebox";
-import { MOCK_API } from "../../config.js";
+import { MOCK_API } from "packages/config/dist/index.js";
 const pdfparserRouter: FastifyPluginAsyncTypebox = async (app) => {
   app
     .withTypeProvider<TypeBoxTypeProvider>()
