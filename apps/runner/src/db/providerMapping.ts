@@ -29,7 +29,7 @@ export function rowToParams(row: ProviderMappingDbRow): Record<string, string> {
 
 export async function getParsedMappings(): Promise<ProviderMappingRow[]> {
   const data = await db.orm.public.ProviderMapping.where({
-    isParsed: true,
+    isParsed: false,
   }).all();
 
   return data.map((r) => ({

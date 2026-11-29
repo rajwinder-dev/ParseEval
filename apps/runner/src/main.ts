@@ -60,7 +60,7 @@ async function poolMode(): Promise<JobResult[]> {
   const docs = loadDocuments("per-file", { needSchema: false });
   const expectedByDocument = new Map(docs.map((d) => [d.name, d.expectedOutput]));
 
-  const rows = await getParsedMappings(); // ProviderMapping where isParsed: true
+  const rows = await getParsedMappings(); // ProviderMapping where isParsed: false
   console.log(`Found ${rows.length} parsed jobs in DB\n`);
 
   const now = Date.now(); // timeout clock starts now, original submit time isn't known
